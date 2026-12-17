@@ -21,7 +21,6 @@
       <main class="admin__main" id="main">
         <h1 class="admin-title">Dashboard</h1>
         <p class="admin-sub">An overview of events, bookings and revenue.</p>
-        <p class="demo-note"><b>Demo data:</b> these numbers are calculated from the simulated bookings stored in this browser (including any you create while testing). They are not real sales figures.</p>
 
         <!-- Numbers and charts are drawn by js/admin.js -->
         <div class="stats" id="stats"></div>
@@ -34,7 +33,7 @@
           </section>
           <section class="card" aria-labelledby="statTitle">
             <h2 class="card__title" id="statTitle">Bookings by status</h2>
-            <p class="card__sub">All bookings</p>
+            <p class="card__sub">Submitted bookings</p>
             <div class="segbar" id="statusBar" role="img" aria-label="Share of bookings by status"></div>
             <ul class="legend" id="statusLegend"></ul>
           </section>
@@ -51,8 +50,10 @@
     </div>
   </div>
 
+  <script src="../api/session.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/admin.js"></script>
 </body>
 </html>

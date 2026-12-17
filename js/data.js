@@ -253,16 +253,16 @@ const XP = (function () {
   }
 
   /* ===================================================================
-     DEMO STORE — temporary browser-side mock state (Phase 1 has no backend)
+     DEMO STORE — temporary browser-side mock state (bookings and events only)
      Keeps the customer journey consistent between pages:
-       user      who is "signed in" (name, email, role only — NEVER a password)
+
        draft     the tickets being selected right now (this tab only)
        bookings  demo bookings; status: "pending" | "approved" | "rejected"
      Payment screenshots are NOT stored — only their file name.
      Booking shape: { id, eventId, customer:{name,email}, items:[{tierId,name,price,qty}],
                       total, status, createdAt, proofFileName?, note? }
      =================================================================== */
-  const KEYS = { user: "xp.user", draft: "xp.bookingDraft", bookings: "xp.bookings.v3", last: "xp.lastBooking", events: "xp.events.v1" };
+  const KEYS = { draft: "xp.bookingDraft", bookings: "xp.bookings.v3", last: "xp.lastBooking", events: "xp.events.v1" };
   const DEMO_USER = { name: "Demo Customer", email: "demo@xproductions.test", role: "customer" };
 
   function read(kind, key, fallback) {
@@ -316,9 +316,7 @@ const XP = (function () {
     DEMO_USER,
 
     /* --- signed-in user --- */
-    getUser() { return read("localStorage", KEYS.user, null); },
-    setUser(user) { write("localStorage", KEYS.user, user); },
-    clearUser() { try { localStorage.removeItem(KEYS.user); } catch (e) { /* ignore */ } },
+    getUser() { return window.XP_SESSION?.user ?? null; },
 
     /* --- ticket selection in progress: { eventId, quantities:{tierId:qty} } --- */
     getDraft() { return read("sessionStorage", KEYS.draft, null); },

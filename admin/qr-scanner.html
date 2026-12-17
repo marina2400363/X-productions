@@ -21,7 +21,6 @@
       <main class="admin__main" id="main">
         <h1 class="admin-title">QR Scanner</h1>
         <p class="admin-sub">Check guests in at the gate. Approved tickets are valid once; a second scan shows "Already used".</p>
-        <p class="demo-note"><b>Simulated scanning:</b> there is no camera scanning in Phase 1. Type or paste the ticket code printed under a customer's QR picture on My Tickets (for example <span class="mono">XP-3F9K-0381</span>), or use the sample buttons. Nothing is checked against a real system.</p>
 
         <div class="scanner-grid">
           <section class="card" aria-labelledby="scanTitle">
@@ -32,15 +31,8 @@
                 <label class="field__label" for="codeInput">Ticket code</label>
                 <input class="field__input mono" id="codeInput" type="text" placeholder="XP-XXXX-0000" autocomplete="off" spellcheck="false">
               </div>
-              <button class="btn btn--primary btn--lg scan-btn" type="submit">Simulate scan</button>
+              <button class="btn btn--primary btn--lg scan-btn" type="submit">Check in</button>
             </form>
-            <div class="samples" role="group" aria-label="Demo samples">
-              <span class="muted">Try a sample:</span>
-              <button class="btn btn--ghost btn--sm" type="button" data-sample="valid">Valid ticket</button>
-              <button class="btn btn--ghost btn--sm" type="button" data-sample="used">Already used</button>
-              <button class="btn btn--ghost btn--sm" type="button" data-sample="pending">Not approved</button>
-              <button class="btn btn--ghost btn--sm" type="button" data-sample="fake">Unknown code</button>
-            </div>
           </section>
 
           <section aria-live="polite" aria-label="Scan result">
@@ -55,8 +47,10 @@
     </div>
   </div>
 
+  <script src="../api/session.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/admin.js"></script>
 </body>
 </html>

@@ -26,10 +26,10 @@
         <p class="auth__sub">Log in to see your tickets and book events.</p>
 
         <p class="notice" role="note">
-          <b>Phase 1 demo:</b> there is no server. Any valid email and a password of 8+ characters will "log in". Nothing is sent or saved except your name and email in this browser.
+          <b>Project demo:</b> accounts and logins are checked by the server.
         </p>
 
-        <form id="loginForm" novalidate>
+        <form method="post" id="loginForm" novalidate>
           <div class="field">
             <label class="field__label" for="email">Email</label>
             <input class="field__input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error">
@@ -44,23 +44,19 @@
           <button class="btn btn--primary btn--lg auth__submit" type="submit">Log in</button>
         </form>
 
-        <button class="btn btn--ghost auth__alt" id="demoLogin" type="button">Use the demo customer account</button>
+        <button class="btn btn--ghost auth__alt" id="demoLogin" type="button">Use the demo customer email</button>
         <p class="auth__switch">New to X-Productions? <a href="register.html">Create an account</a></p>
 
-        <!-- Development helper for the team and the professor — not real admin authentication -->
-        <div class="devbox">
-          <span class="chip chip--warn">Development only</span>
-          <p>Admin Portal preview skips login so you can review the admin screens.</p>
-          <button class="btn btn--ghost btn--sm" id="adminPreview" type="button">Preview Admin Portal</button>
-        </div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
 
+  <script src="../api/session.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
 </body>
 </html>

@@ -26,10 +26,10 @@
         <p class="auth__sub">Book tickets in minutes and keep them all in one place.</p>
 
         <p class="notice" role="note">
-          <b>Phase 1 demo:</b> no account is really created and your password is never stored. Only your name and email are kept in this browser so the demo can show your tickets.
+          <b>Project demo:</b> your account is saved on this project's server, with your password stored only as a secure hash.
         </p>
 
-        <form id="registerForm" novalidate>
+        <form method="post" id="registerForm" novalidate>
           <div class="field">
             <label class="field__label" for="name">Full name</label>
             <input class="field__input" id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="name-error">
@@ -57,6 +57,7 @@
             </label>
             <p class="field__error" id="terms-error" aria-live="polite"></p>
           </div>
+          <p class="field__error form-error" id="formError" role="alert" hidden></p>
           <button class="btn btn--primary btn--lg auth__submit" type="submit">Create account</button>
         </form>
 
@@ -67,8 +68,10 @@
 
   <div id="site-footer"></div>
 
+  <script src="../api/session.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
 </body>
 </html>

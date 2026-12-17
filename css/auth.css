@@ -39,8 +39,3 @@ form .field { margin-bottom: .85rem; }
 .field__input[aria-invalid="true"] { border-color: var(--bad); }
 .check { display: flex; gap: .65rem; align-items: flex-start; font-size: .88rem; color: var(--text-muted); cursor: pointer; }
 .check input { width: 18px; height: 18px; margin-top: .1rem; accent-color: var(--lime); flex: none; }
-
-.devbox {
-  margin-top: 2rem; padding: 1rem; border: 1px dashed var(--line-strong); border-radius: 12px;
-  display: grid; gap: .6rem; justify-items: start; font-size: .82rem; color: var(--text-muted);
-}

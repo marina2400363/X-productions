@@ -225,7 +225,7 @@
 
     root.innerHTML = `
       <div class="tickets-head">
-        <div><h1>My Tickets</h1><p>${user.name} · ${user.email}</p></div>
+        <div><h1>My Tickets</h1><p id="ticketOwner"></p></div>
         <button class="btn btn--ghost btn--sm" id="signOut" type="button">Sign out</button>
       </div>
       <div class="ticket-filters" role="group" aria-label="Filter by status">
@@ -245,10 +245,8 @@
       const btn = e.target.closest("button[data-filter]");
       if (btn) { filter = btn.dataset.filter; render(); }
     });
-    document.getElementById("signOut").addEventListener("click", () => {
-      XP.store.clearUser();
-      location.href = "../index.html";
-    });
+    document.getElementById("ticketOwner").textContent = user.name + " (" + user.email + ")";
+    document.getElementById("signOut").addEventListener("click", () => XPApi.logout());
   }
 
   render();

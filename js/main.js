@@ -190,9 +190,13 @@
   }
 
   /* If someone is "signed in", say so on the account button */
-  const signedIn = window.XP && XP.store.getUser();
+  const signedIn = XP.store.getUser();
   const accountBtn = document.querySelector(".navbar__actions .icon-btn[href$='login.html']");
-  if (signedIn && accountBtn) accountBtn.title = `Signed in as ${signedIn.name}`;
+  if (signedIn && accountBtn) {
+    accountBtn.title = "Signed in as " + signedIn.name;
+    accountBtn.setAttribute("aria-label", accountBtn.title);
+    accountBtn.href = ROOT + (signedIn.role === "admin" ? "admin/dashboard.html" : "pages/my-tickets.html");
+  }
 
   drawIcons(document);
   watchImages(document);
