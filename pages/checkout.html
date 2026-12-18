@@ -34,6 +34,7 @@
           <!-- Step 1: pay externally -->
           <section class="card step" aria-labelledby="payTitle">
             <h2 class="step__title" id="payTitle"><span class="step__num">1</span>Pay with InstaPay</h2>
+            <p class="step__text" id="holdTimer" role="timer">Your tickets are reserved for <b id="holdTime">30:00</b>. Don't transfer money after the time runs out.</p>
             <p class="step__text">Pay <b id="payAmount"></b> using InstaPay. The payment page opens in a new tab — complete it there, then come back here.</p>
             <button class="btn btn--primary btn--lg" id="payBtn" type="button">Pay with InstaPay<span data-icon="external"></span></button>
             <p class="step__status" id="payMsg" role="status"></p>
@@ -65,7 +66,7 @@
             </div>
 
             <button class="btn btn--primary btn--lg" id="submitProof" type="button" disabled>Submit payment proof</button>
-            <p class="step__note">Phase 1 demo: the screenshot is only shown in your browser. It is not uploaded to a server, and after you submit, the booking is marked <b>Pending Approval</b> in this demo.</p>
+            <p class="step__note">Your booking stays <b>Pending Approval</b> until the payment has been checked. Your QR ticket then appears in My Tickets.</p>
           </section>
         </div>
 
@@ -85,6 +86,7 @@
   <script src="../api/session.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/payment.js"></script>
 </body>
 </html>

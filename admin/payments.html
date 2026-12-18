@@ -21,7 +21,6 @@
       <main class="admin__main" id="main">
         <h1 class="admin-title">Payments</h1>
         <p class="admin-sub">Review the payment screenshots customers submitted after paying with InstaPay.</p>
-        <p class="demo-note"><b>Demo only:</b> Approve and Reject just change a status in this browser. Nothing here verifies a real bank or InstaPay transaction, and screenshots are not stored in Phase 1 (a drawn stand-in is shown).</p>
 
         <div class="section-head"><h2>Pending payments</h2><span id="pendingCount"></span></div>
         <div class="pay-list" id="paymentList"></div>
@@ -49,6 +48,14 @@
           <option>Screenshot unreadable</option>
           <option>Transfer not received</option>
           <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="rejectMoney">Did the money arrive?</label>
+        <select class="field__input" id="rejectMoney" required>
+          <option value="">Choose…</option>
+          <option value="yes">Yes, a refund is due</option>
+          <option value="no">No, nothing to refund</option>
         </select>
       </div>
       <div class="dialog__actions">
