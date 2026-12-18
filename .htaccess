@@ -1,0 +1,25 @@
+# Browsers must check for a newer copy before reusing a page, script or style.
+# Without this they can mix old and new files after an update.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# The rules below also protect the project on a hosting server, where the
+# local Apache settings (httpd-xproductions.conf) do not exist.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Hidden files and folders (.git, .env, ...), except the folder used for HTTPS certificates
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+    # Folders that are not part of the website
+    RewriteRule ^(app|config|database|tests|tools|docs|reference)(/|$) - [NC,F]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
